@@ -1,0 +1,74 @@
+[
+  {
+    "case": "success",
+    "http": 200,
+    "body": {
+      "statusCode": 200,
+      "success": true,
+      "message": null,
+      "data": { "id": "demo-1", "version": 2 },
+      "errors": null
+    },
+    "expect": "cache"
+  },
+  {
+    "case": "malformed-success",
+    "http": 200,
+    "body": {
+      "statusCode": 200,
+      "success": true,
+      "message": null,
+      "data": { "id": "demo-1", "version": "two" },
+      "errors": null
+    },
+    "expect": "reject-before-cache"
+  },
+  {
+    "case": "silent-validation",
+    "http": 400,
+    "body": {
+      "statusCode": 400,
+      "success": false,
+      "message": "Check quantity",
+      "data": { "field": "quantity" },
+      "errors": [{ "code": "INVALID_QUANTITY", "message": "Check quantity" }]
+    },
+    "expect": "field-only"
+  },
+  {
+    "case": "version-conflict",
+    "http": 409,
+    "body": {
+      "statusCode": 409,
+      "success": false,
+      "message": "Reload the record",
+      "data": null,
+      "errors": [{ "code": "STALE_VERSION", "message": "Reload the record" }]
+    },
+    "expect": "conflict-only"
+  },
+  {
+    "case": "foreign-id",
+    "http": 404,
+    "body": {
+      "statusCode": 404,
+      "success": false,
+      "message": "Record not found",
+      "data": null,
+      "errors": [{ "code": "NOT_FOUND", "message": "Record not found" }]
+    },
+    "expect": "not-found"
+  },
+  {
+    "case": "transport-mismatch",
+    "http": 503,
+    "body": {
+      "statusCode": 200,
+      "success": true,
+      "message": null,
+      "data": { "id": "demo-1", "version": 2 },
+      "errors": null
+    },
+    "expect": "reject-before-cache"
+  }
+]
